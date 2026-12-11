@@ -161,7 +161,7 @@
   }
 }
 
-@utility text-gradient { background-image: var(--gradient-primary); background-clip: text; color: transparent; background-size: 200% auto; animation: shine 6s linear infinite; }
+@utility text-gradient { background-image: var(--gradient-primary); background-clip: text; color: transparent; }
 @utility bg-gradient-primary { background-image: var(--gradient-primary); }
 @utility shadow-glow { box-shadow: var(--shadow-glow); }
 @keyframes shine { to { background-position: 200% center; } }
