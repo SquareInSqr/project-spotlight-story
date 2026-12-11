@@ -1,8 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
-import {
-  ArrowRight, Check, Cpu, Fan, HardDrive, MonitorCog, ShieldCheck, Sparkles, Timer, Wrench,
-} from "lucide-react";
+import { ArrowRight, Check, MousePointer2, ShieldCheck, Timer, Wrench } from "lucide-react";
+import hero from "@/assets/hero.jpg.asset.json";
+import s1 from "@/assets/s1.jpg.asset.json";
+import s2 from "@/assets/s2.jpg.asset.json";
+import s3 from "@/assets/s3.jpg.asset.json";
+import s4 from "@/assets/s4.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -19,10 +22,10 @@ export const Route = createFileRoute("/")({
 });
 
 const services = [
-  { icon: Fan, title: "Чистка ПК и ноутбуков", text: "Убираем пыль, меняем термопасту и проверяем температуры под нагрузкой." },
-  { icon: Cpu, title: "Сборка ПК", text: "Подбираем детали под ваши задачи и бюджет, тестируем сборку стресс-тестами." },
-  { icon: HardDrive, title: "Замена комплектующих", text: "Устанавливаем SSD, память, видеокарты, блоки питания и другие детали." },
-  { icon: MonitorCog, title: "Настройка системы", text: "Устанавливаем Windows, драйверы и программы, устраняем сбои и тормоза." },
+  { img: s1.url, title: "Чистка ПК и ноутбуков", text: "Убираем пыль, меняем термопасту и проверяем температуры под нагрузкой." },
+  { img: s2.url, title: "Сборка ПК", text: "Подбираем детали под ваши задачи и бюджет, тестируем сборку стресс-тестами." },
+  { img: s3.url, title: "Замена комплектующих", text: "Устанавливаем SSD, память, видеокарты, блоки питания и другие детали." },
+  { img: s4.url, title: "Настройка системы", text: "Устанавливаем Windows, драйверы и программы, устраняем сбои и тормоза." },
 ];
 const steps = [
   { title: "Заявка", text: "Вы описываете проблему или конфигурацию, которую хотите собрать." },
@@ -53,148 +56,133 @@ function Index() {
   useReveal();
   const [sent, setSent] = useState(false);
   const onSubmit = (e: FormEvent) => { e.preventDefault(); setSent(true); };
+  const field = "w-full rounded-xl border border-input bg-secondary/40 px-4 py-3 outline-hidden transition focus:border-primary focus:bg-card focus:ring-3 focus:ring-ring/20";
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-background font-sans text-foreground">
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-0">
-        <div className="animate-blob absolute -left-32 -top-32 h-[480px] w-[480px] rounded-full bg-primary/25 blur-3xl" />
-        <div className="animate-blob absolute right-[-10%] top-40 h-[420px] w-[420px] rounded-full bg-primary-glow/20 blur-3xl [animation-delay:-5s]" />
-        <div className="absolute inset-0 bg-[linear-gradient(var(--border)_1px,transparent_1px),linear-gradient(90deg,var(--border)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_70%)]" />
-      </div>
-
-      <header className="sticky top-0 z-40 border-b border-border bg-background/60 backdrop-blur-xl">
+      <header className="fixed inset-x-0 top-0 z-40 border-b border-transparent bg-background/70 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <a href="#top" className="flex items-center gap-2 font-display text-lg font-bold">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-primary text-primary-foreground">К</span>
+          <a href="#top" className="flex items-center gap-2 text-lg font-extrabold tracking-tight">
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-secondary text-primary"><MousePointer2 className="h-5 w-5 fill-current" /></span>
             Клик Сервис
           </a>
-          <nav className="hidden gap-8 text-sm text-muted-foreground md:flex">
-            <a href="#services" className="transition-colors hover:text-foreground">Услуги</a>
-            <a href="#process" className="transition-colors hover:text-foreground">Как работаем</a>
-            <a href="#request" className="transition-colors hover:text-foreground">Заявка</a>
+          <nav className="hidden gap-8 text-sm font-medium text-muted-foreground md:flex">
+            <a href="#services" className="transition-colors hover:text-primary">Услуги</a>
+            <a href="#process" className="transition-colors hover:text-primary">Как работаем</a>
+            <a href="#request" className="transition-colors hover:text-primary">Заявка</a>
           </nav>
-          <a href="#request" className="rounded-full bg-gradient-primary px-5 py-2 text-sm font-semibold text-primary-foreground transition-transform hover:scale-105">Оставить заявку</a>
+          <a href="#request" className="rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground transition hover:shadow-glow sm:inline-block">Заявка</a>
         </div>
       </header>
 
-      <main id="top" className="relative">
-        <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-20 pt-16 md:grid-cols-2 md:pt-24">
-          <div className="reveal">
-            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-4 py-1.5 text-xs text-muted-foreground">
-              <Sparkles className="h-3.5 w-3.5 text-accent" /> Сервисный центр компьютерной техники
-            </span>
-            <h1 className="mt-6 font-display text-5xl font-bold leading-[1.05] md:text-6xl">
-              Ремонт и <span className="text-gradient">сборка ПК</span> без лишних слов
-            </h1>
-            <p className="mt-6 max-w-md text-lg text-muted-foreground">Диагностика, чистка и апгрейд. Соберём компьютер мечты или вернём к жизни старый.</p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <a href="#request" className="group inline-flex items-center gap-2 rounded-full bg-gradient-primary px-7 py-3.5 font-semibold text-primary-foreground shadow-glow transition-transform hover:scale-105">
-                Оставить заявку <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </a>
-              <a href="#services" className="rounded-full border border-border px-7 py-3.5 font-semibold transition-colors hover:bg-secondary">Услуги</a>
+      <main id="top">
+        <section className="relative overflow-hidden bg-linear-to-b from-secondary to-background pt-24">
+          <div aria-hidden className="animate-blob absolute -left-40 top-20 h-[500px] w-[500px] rounded-full bg-primary-glow/20 blur-3xl" />
+          <div aria-hidden className="animate-blob absolute -right-20 top-0 h-[520px] w-[520px] rounded-full bg-primary/15 blur-3xl [animation-delay:-6s]" />
+          <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-6 pb-16 md:grid-cols-2 md:pb-24">
+            <div className="reveal order-2 md:order-1">
+              <h1 className="text-5xl font-extrabold leading-[0.95] tracking-tighter sm:text-6xl lg:text-8xl">
+                Ремонт и <span className="text-gradient">сборка ПК</span>
+              </h1>
+              <p className="mt-6 max-w-md text-lg text-muted-foreground sm:text-xl">Диагностика, чистка и апгрейд. Честно, быстро и с проверкой под нагрузкой.</p>
+              <div className="mt-9 flex flex-wrap gap-4">
+                <a href="#request" className="group inline-flex items-center gap-2 rounded-full border border-border bg-card px-8 py-4 font-bold shadow-glow transition hover:-translate-y-0.5 hover:border-primary">
+                  Оставить заявку <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </a>
+              </div>
+              <div className="mt-10 grid max-w-md grid-cols-3 gap-4">
+                {perks.map((p) => (
+                  <div key={p.title} className="min-w-0">
+                    <p.icon className="h-5 w-5 text-primary" />
+                    <p className="mt-2 text-sm font-semibold leading-tight">{p.title}</p>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
-
-          <div className="reveal relative mx-auto h-[420px] w-full max-w-md [transition-delay:150ms]">
-            <div className="animate-float absolute inset-x-8 top-6 rounded-3xl border border-border bg-card/80 p-6 shadow-glow backdrop-blur">
-              <div className="flex items-center justify-between text-xs text-muted-foreground"><span>Диагностика</span><span className="text-accent">● online</span></div>
-              {[["CPU", 42, "62°C"], ["GPU", 68, "71°C"], ["RAM", 35, "16 ГБ"], ["SSD", 88, "OK"]].map(([n, v, t]) => (
-                <div key={n} className="mt-5">
-                  <div className="flex justify-between text-sm"><span>{n}</span><span className="text-muted-foreground">{t}</span></div>
-                  <div className="mt-2 h-2 overflow-hidden rounded-full bg-secondary"><div className="h-full rounded-full bg-gradient-primary" style={{ width: `${v}%` }} /></div>
-                </div>
-              ))}
-            </div>
-            <div className="animate-float absolute -left-2 bottom-10 rounded-2xl border border-border bg-card/90 px-5 py-4 backdrop-blur [animation-delay:-2s]">
-              <p className="text-xs text-muted-foreground">Температура после чистки</p>
-              <p className="font-display text-2xl font-bold text-accent">−18°C</p>
-            </div>
-            <div className="animate-float absolute -right-2 bottom-0 flex items-center gap-3 rounded-2xl border border-border bg-card/90 px-5 py-4 backdrop-blur [animation-delay:-4s]">
-              <span className="grid h-9 w-9 place-items-center rounded-full bg-gradient-primary text-primary-foreground"><Check className="h-4 w-4" /></span>
-              <p className="text-sm font-semibold">Стресс-тест пройден</p>
+            <div className="reveal relative order-1 md:order-2 [transition-delay:150ms]">
+              <div aria-hidden className="absolute inset-10 rounded-full bg-primary/25 blur-3xl" />
+              <img src={hero.url} alt="Материнская плата компьютера" fetchPriority="high"
+                className="animate-float relative mx-auto w-full max-w-[520px] mix-blend-multiply [mask-image:linear-gradient(to_bottom,black_75%,transparent)]" />
+              <div className="animate-float absolute bottom-10 left-0 hidden items-center gap-3 rounded-2xl border border-border bg-card/90 px-4 py-3 shadow-glow backdrop-blur sm:flex [animation-delay:-3s]">
+                <span className="grid h-9 w-9 place-items-center rounded-full bg-primary text-primary-foreground"><Check className="h-4 w-4" /></span>
+                <p className="text-sm font-semibold">Стресс-тест пройден</p>
+              </div>
             </div>
           </div>
         </section>
 
-        <div className="border-y border-border bg-card/40 py-5">
+        <div className="border-y border-border bg-card py-5">
           <div className="flex overflow-hidden">
-            <div className="animate-marquee flex shrink-0 gap-12 pr-12">
+            <div className="animate-marquee flex shrink-0 gap-10 pr-10">
               {[...marquee, ...marquee].map((m, i) => (
-                <span key={i} className="flex items-center gap-12 whitespace-nowrap font-display text-lg text-muted-foreground">{m}<span className="text-primary">✦</span></span>
+                <span key={i} className="flex items-center gap-10 whitespace-nowrap text-lg font-bold text-muted-foreground">{m}<span className="text-primary">✦</span></span>
               ))}
             </div>
           </div>
         </div>
 
-        <section id="services" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24">
-          <h2 className="reveal font-display text-4xl font-bold md:text-5xl">Наши <span className="text-gradient">услуги</span></h2>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2">
+        <section id="services" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-20 md:py-28">
+          <h2 className="reveal text-4xl font-extrabold tracking-tighter md:text-6xl">Наши услуги</h2>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {services.map((s, i) => (
-              <a key={s.title} href="#request" style={{ transitionDelay: `${i * 90}ms` }}
-                className="reveal group relative overflow-hidden rounded-3xl border border-border bg-card p-8 hover:-translate-y-1 hover:border-primary/50 hover:shadow-glow">
-                <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-primary/10 blur-2xl transition-opacity group-hover:bg-primary/25" />
-                <span className="grid h-14 w-14 place-items-center rounded-2xl bg-secondary text-primary transition-all duration-500 group-hover:rotate-12 group-hover:bg-gradient-primary group-hover:text-primary-foreground">
-                  <s.icon className="h-6 w-6" />
-                </span>
-                <h3 className="mt-6 font-display text-xl font-bold">{s.title}</h3>
-                <p className="mt-3 text-muted-foreground">{s.text}</p>
-                <span className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-primary">Заказать <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+              <a key={s.title} href="#request" style={{ transitionDelay: `${i * 100}ms` }}
+                className="reveal group flex flex-col overflow-hidden rounded-3xl border border-border bg-card hover:-translate-y-2 hover:border-primary/40 hover:shadow-glow">
+                <div className="aspect-[4/3] overflow-hidden">
+                  <img src={s.img} alt={s.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                </div>
+                <div className="flex flex-1 flex-col p-5">
+                  <h3 className="text-xl font-extrabold tracking-tight">{s.title}</h3>
+                  <p className="mt-2 flex-1 text-sm text-muted-foreground">{s.text}</p>
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">Заказать <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+                </div>
               </a>
             ))}
           </div>
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
-            {perks.map((p, i) => (
-              <div key={p.title} style={{ transitionDelay: `${i * 90}ms` }} className="reveal flex items-center gap-4 rounded-2xl border border-border bg-card/50 p-5">
-                <p.icon className="h-6 w-6 shrink-0 text-accent" />
-                <div><p className="font-semibold">{p.title}</p><p className="text-sm text-muted-foreground">{p.text}</p></div>
-              </div>
-            ))}
-          </div>
         </section>
 
-        <section id="process" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24">
-          <h2 className="reveal font-display text-4xl font-bold md:text-5xl">Как <span className="text-gradient">работаем</span></h2>
-          <ol className="relative mt-12 grid gap-5 md:grid-cols-4">
-            <div aria-hidden className="absolute left-0 right-0 top-8 hidden h-px bg-gradient-primary opacity-40 md:block" />
-            {steps.map((s, i) => (
-              <li key={s.title} style={{ transitionDelay: `${i * 120}ms` }} className="reveal relative">
-                <span className="relative grid h-16 w-16 place-items-center rounded-2xl border border-border bg-card font-display text-xl font-bold text-gradient">0{i + 1}</span>
-                <h3 className="mt-6 font-display text-lg font-bold">{s.title}</h3>
-                <p className="mt-2 text-muted-foreground">{s.text}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
+        <section id="request" className="relative scroll-mt-20 overflow-hidden border-t border-border bg-linear-to-br from-secondary via-background to-secondary py-20 md:py-28">
+          <div aria-hidden className="animate-blob absolute right-0 top-10 h-96 w-96 rounded-full bg-primary-glow/20 blur-3xl" />
+          <div className="relative mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[1fr_1.4fr]">
+            <div id="process" className="scroll-mt-20">
+              <h2 className="reveal text-4xl font-extrabold tracking-tighter md:text-6xl">Как работаем</h2>
+              <ol className="mt-10">
+                {steps.map((s, i) => (
+                  <li key={s.title} style={{ transitionDelay: `${i * 120}ms` }} className="reveal relative flex gap-5 pb-8 last:pb-0">
+                    {i < steps.length - 1 && <span aria-hidden className="absolute left-[18px] top-10 bottom-0 w-px bg-linear-to-b from-primary/50 to-border" />}
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-primary/30 bg-card text-sm font-bold text-primary">{i + 1}</span>
+                    <div className="min-w-0">
+                      <h3 className="text-xl font-extrabold tracking-tight">{s.title}</h3>
+                      <p className="mt-1 text-muted-foreground">{s.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
 
-        <section id="request" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24">
-          <div className="reveal relative overflow-hidden rounded-[2rem] border border-border bg-card p-8 md:p-14">
-            <div aria-hidden className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-primary-glow/20 blur-3xl" />
-            <div className="relative grid gap-10 md:grid-cols-[1fr_1.3fr]">
-              <div>
-                <h2 className="font-display text-4xl font-bold">Заявка на <span className="text-gradient">ремонт</span></h2>
-                <p className="mt-4 text-muted-foreground">Опишите задачу и оставьте номер — перезвоним и всё уточним.</p>
-              </div>
+            <div className="reveal rounded-[2rem] border border-border bg-card p-6 shadow-glow sm:p-10 [transition-delay:150ms]">
+              <h2 className="text-3xl font-extrabold tracking-tighter sm:text-5xl">Заявка на ремонт</h2>
+              <p className="mt-2 text-muted-foreground">Опишите задачу и оставьте номер для связи.</p>
               {sent ? (
-                <div className="grid place-items-center rounded-2xl border border-border bg-secondary/50 p-10 text-center">
-                  <span className="grid h-14 w-14 place-items-center rounded-full bg-gradient-primary text-primary-foreground"><Check /></span>
-                  <p className="mt-4 font-display text-xl font-bold">Заявка отправлена</p>
+                <div className="mt-8 grid place-items-center rounded-2xl bg-secondary p-10 text-center">
+                  <span className="grid h-14 w-14 place-items-center rounded-full bg-primary text-primary-foreground"><Check /></span>
+                  <p className="mt-4 text-xl font-extrabold">Заявка отправлена</p>
                   <p className="mt-2 text-muted-foreground">Мы свяжемся с вами в ближайшее время.</p>
                 </div>
               ) : (
-                <form onSubmit={onSubmit} className="grid gap-4">
+                <form onSubmit={onSubmit} className="mt-8 grid gap-4">
                   <div className="grid gap-4 sm:grid-cols-2">
-                    <label className="grid gap-2 text-sm">Имя<input required name="name" className="rounded-xl border border-input bg-background/60 px-4 py-3 outline-hidden transition focus:border-primary focus:ring-3 focus:ring-ring/30" /></label>
-                    <label className="grid gap-2 text-sm">Телефон<input required type="tel" name="phone" placeholder="+7" className="rounded-xl border border-input bg-background/60 px-4 py-3 outline-hidden transition focus:border-primary focus:ring-3 focus:ring-ring/30" /></label>
+                    <label className="grid gap-2 text-sm font-semibold">Имя<input required name="name" placeholder="Как к вам обращаться" className={field} /></label>
+                    <label className="grid gap-2 text-sm font-semibold">Телефон<input required type="tel" name="phone" placeholder="+7 (___) ___-__-__" className={field} /></label>
                   </div>
-                  <label className="grid gap-2 text-sm">Услуга
-                    <select name="service" required defaultValue="" className="rounded-xl border border-input bg-background/60 px-4 py-3 outline-hidden focus:border-primary">
+                  <label className="grid gap-2 text-sm font-semibold">Услуга
+                    <select name="service" required defaultValue="" className={field}>
                       <option value="" disabled>Выберите услугу</option>
                       {["Диагностика", ...services.map((s) => s.title), "Другое"].map((o) => <option key={o}>{o}</option>)}
                     </select>
                   </label>
-                  <label className="grid gap-2 text-sm">Описание задачи<textarea name="message" rows={4} className="rounded-xl border border-input bg-background/60 px-4 py-3 outline-hidden transition focus:border-primary focus:ring-3 focus:ring-ring/30" /></label>
-                  <label className="flex items-center gap-3 text-sm text-muted-foreground"><input required type="checkbox" className="h-4 w-4 accent-primary" />Даю согласие на обработку персональных данных</label>
-                  <button type="submit" className="group mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-primary px-7 py-4 font-semibold text-primary-foreground shadow-glow transition-transform hover:scale-[1.02]">
+                  <label className="grid gap-2 text-sm font-semibold">Описание задачи<textarea name="message" rows={4} placeholder="Что нужно сделать? Укажите модель, если знаете." className={field} /></label>
+                  <label className="flex items-center gap-3 text-sm text-muted-foreground"><input required type="checkbox" className="h-4 w-4 accent-primary" />Даю согласие на обработку данных</label>
+                  <button type="submit" className="group mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-8 py-4 font-bold text-primary-foreground shadow-glow transition hover:-translate-y-0.5 sm:w-auto sm:justify-self-start">
                     Отправить заявку <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </button>
                 </form>
@@ -204,7 +192,7 @@ function Index() {
         </section>
       </main>
 
-      <footer className="border-t border-border py-10 text-center text-sm text-muted-foreground">© {new Date().getFullYear()} Клик Сервис · Ремонт и сборка ПК</footer>
+      <footer className="border-t border-border py-10 text-center text-sm text-muted-foreground">© Клик Сервис · Ремонт и сборка ПК</footer>
     </div>
   );
 }
