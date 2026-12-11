@@ -39,6 +39,8 @@ const perks = [
   { icon: Wrench, title: "Тест под нагрузкой", text: "Отдаём только проверенную технику" },
 ];
 
+const marquee = ["Диагностика", "Чистка", "Термопаста", "Апгрейд", "SSD", "Видеокарты", "Windows", "Сборка под игры", "Рабочие станции"];
+
 function useReveal() {
   useEffect(() => {
     const els = document.querySelectorAll(".reveal");
@@ -99,6 +101,16 @@ function Index() {
             </div>
           </div>
         </section>
+
+        <div className="border-y border-border bg-card py-5">
+          <div className="flex overflow-hidden">
+            <div className="animate-marquee flex shrink-0 gap-10 pr-10">
+              {[...marquee, ...marquee].map((m, i) => (
+                <span key={i} className="flex items-center gap-10 whitespace-nowrap text-lg font-bold text-muted-foreground">{m}<span className="text-primary">✦</span></span>
+              ))}
+            </div>
+          </div>
+        </div>
 
         <section id="services" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-20 md:py-28">
           <h2 className="reveal text-4xl font-extrabold tracking-tighter md:text-6xl">Наши услуги</h2>
