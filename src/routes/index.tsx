@@ -38,7 +38,6 @@ const perks = [
   { icon: Timer, title: "Быстро", text: "Большинство задач — за 1–2 дня" },
   { icon: Wrench, title: "Тест под нагрузкой", text: "Отдаём только проверенную технику" },
 ];
-const marquee = ["Диагностика", "Чистка", "Термопаста", "Апгрейд", "SSD", "Видеокарты", "Windows", "Сборка под игры", "Рабочие станции"];
 
 function useReveal() {
   useEffect(() => {
@@ -60,18 +59,12 @@ function Index() {
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-background font-sans text-foreground">
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-transparent bg-background/70 backdrop-blur-xl">
+      <header className="absolute inset-x-0 top-0 z-40">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <a href="#top" className="flex items-center gap-2 text-lg font-extrabold tracking-tight">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-secondary text-primary"><MousePointer2 className="h-5 w-5 fill-current" /></span>
             Клик Сервис
           </a>
-          <nav className="hidden gap-8 text-sm font-medium text-muted-foreground md:flex">
-            <a href="#services" className="transition-colors hover:text-primary">Услуги</a>
-            <a href="#process" className="transition-colors hover:text-primary">Как работаем</a>
-            <a href="#request" className="transition-colors hover:text-primary">Заявка</a>
-          </nav>
-          <a href="#request" className="rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground transition hover:shadow-glow sm:inline-block">Заявка</a>
         </div>
       </header>
 
@@ -103,23 +96,9 @@ function Index() {
               <div aria-hidden className="absolute inset-10 rounded-full bg-primary/25 blur-3xl" />
               <img src={hero.url} alt="Материнская плата компьютера" fetchPriority="high"
                 className="animate-float relative mx-auto w-full max-w-[520px] mix-blend-multiply [mask-image:linear-gradient(to_bottom,black_75%,transparent)]" />
-              <div className="animate-float absolute bottom-10 left-0 hidden items-center gap-3 rounded-2xl border border-border bg-card/90 px-4 py-3 shadow-glow backdrop-blur sm:flex [animation-delay:-3s]">
-                <span className="grid h-9 w-9 place-items-center rounded-full bg-primary text-primary-foreground"><Check className="h-4 w-4" /></span>
-                <p className="text-sm font-semibold">Стресс-тест пройден</p>
-              </div>
             </div>
           </div>
         </section>
-
-        <div className="border-y border-border bg-card py-5">
-          <div className="flex overflow-hidden">
-            <div className="animate-marquee flex shrink-0 gap-10 pr-10">
-              {[...marquee, ...marquee].map((m, i) => (
-                <span key={i} className="flex items-center gap-10 whitespace-nowrap text-lg font-bold text-muted-foreground">{m}<span className="text-primary">✦</span></span>
-              ))}
-            </div>
-          </div>
-        </div>
 
         <section id="services" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-20 md:py-28">
           <h2 className="reveal text-4xl font-extrabold tracking-tighter md:text-6xl">Наши услуги</h2>
